@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filing — Command Center</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1B2A4A">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="frame-edge top"></div>
+  <div class="frame-edge bottom"></div>
+  <div class="frame-edge left"></div>
+  <div class="frame-edge right"></div>
+  <div class="corner-icon tl" title="bird">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <path d="M4 15 Q6 9 12 10 Q11 6 15 5 Q14 8 16 9 Q19 9 20 7 Q19 12 14 13 Q16 16 20 15 Q16 19 11 17 Q8 20 4 18 Q7 17 7 15 Q5 16 4 15Z" stroke="var(--gold)" stroke-width="1.1" stroke-linejoin="round"/>
+      <circle cx="15.5" cy="8" r="0.8" fill="var(--gold)"/>
+    </svg>
+  </div>
+  <div class="corner-icon tr" title="bird">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <path d="M20 15 Q18 9 12 10 Q13 6 9 5 Q10 8 8 9 Q5 9 4 7 Q5 12 10 13 Q8 16 4 15 Q8 19 13 17 Q16 20 20 18 Q17 17 17 15 Q19 16 20 15Z" stroke="var(--gold)" stroke-width="1.1" stroke-linejoin="round"/>
+      <circle cx="8.5" cy="8" r="0.8" fill="var(--gold)"/>
+    </svg>
+  </div>
+  <div class="corner-icon bl" title="dog">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <ellipse cx="12" cy="15" rx="6.5" ry="5" stroke="var(--gold)" stroke-width="1.1"/>
+      <ellipse cx="7" cy="10" rx="3.2" ry="4" stroke="var(--gold)" stroke-width="1.1"/>
+      <path d="M4.5 8 Q3 5 5 5.5 Q6 7 5.8 9" stroke="var(--gold)" stroke-width="1" stroke-linecap="round"/>
+      <circle cx="6" cy="10" r="0.7" fill="var(--gold)"/>
+      <path d="M18 17 Q21 15 20 12" stroke="var(--gold)" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+  <div class="corner-icon br" title="dog">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <ellipse cx="12" cy="15" rx="6.5" ry="5" stroke="var(--gold)" stroke-width="1.1"/>
+      <ellipse cx="17" cy="10" rx="3.2" ry="4" stroke="var(--gold)" stroke-width="1.1"/>
+      <path d="M19.5 8 Q21 5 19 5.5 Q18 7 18.2 9" stroke="var(--gold)" stroke-width="1" stroke-linecap="round"/>
+      <circle cx="18" cy="10" r="0.7" fill="var(--gold)"/>
+      <path d="M6 17 Q3 15 4 12" stroke="var(--gold)" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+  <div class="header">
+    <h1>Filing</h1>
+    <span class="tag">Command Center</span>
+  </div>
+  <div class="subline">Jobs · deadlines · study · daily log · money — all filed in one place</div>
+
+  <div class="tabs" id="main-tabs">
+    <div class="tab active" data-tab="dashboard">Today</div>
+
+    <div class="tab-dropdown">
+      <button type="button" class="tab-dropdown-btn" data-group="jobsearch">Job Search <span class="caret">▾</span></button>
+      <div class="tab-dropdown-menu">
+        <div class="tab-dropdown-item" data-tab="applications">Applications</div>
+        <div class="tab-dropdown-item" data-tab="prep">Interview Prep</div>
+        <div class="tab-dropdown-item" data-tab="contacts">Contacts</div>
+      </div>
+    </div>
+
+    <div class="tab-dropdown">
+      <button type="button" class="tab-dropdown-btn" data-group="planning">Planning <span class="caret">▾</span></button>
+      <div class="tab-dropdown-menu">
+        <div class="tab-dropdown-item" data-tab="deadlines">Deadlines</div>
+        <div class="tab-dropdown-item" data-tab="goals">Goals</div>
+      </div>
+    </div>
+
+    <div class="tab-dropdown">
+      <button type="button" class="tab-dropdown-btn" data-group="journal">Journal <span class="caret">▾</span></button>
+      <div class="tab-dropdown-menu">
+        <div class="tab-dropdown-item" data-tab="log">Daily Log</div>
+        <div class="tab-dropdown-item" data-tab="bullets">Bullet Bank</div>
+      </div>
+    </div>
+
+    <div class="tab" data-tab="ledger">Money</div>
+    <div class="tab" data-tab="settings">⚙ Settings</div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="panel" data-panel="dashboard" data-active="true">
+    <div class="ask-box">
+      👋 Want your calendar and email showing up here? Head to <b>Settings</b> and connect your Google account — takes a couple minutes, one time.
+    </div>
+    <button id="copy-summary-btn" class="secondary" style="margin-bottom:16px;padding:4px 10px;font-size:10px;">Copy summary</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 class="section" style="border:none;margin:0;padding:0;">At a glance</h2>
+      <button id="export-data-btn" class="secondary" style="margin-bottom:16px;">Export backup (.json)</button>
+    </div>
+    <div class="stats-row" id="dash-stats"></div>
+    <div id="dash-attention"></div>
+    <div class="dash-grid">
+      <div>
+        <h2 class="section">Upcoming deadlines</h2>
+        <div id="dash-deadlines"></div>
+      </div>
+      <div>
+        <h2 class="section">Recent activity</h2>
+        <div id="dash-recent"></div>
+      </div>
+    </div>
+    <div class="dash-grid" style="margin-top:20px;">
+      <div>
+        <h2 class="section">Google Calendar (next 7 days)</h2>
+        <div id="dash-google-calendar"><div class="empty">Connect Google in Settings to see this.</div></div>
+      </div>
+      <div>
+        <h2 class="section">Recent Gmail</h2>
+        <div id="dash-google-mail"><div class="empty">Connect Google in Settings to see this.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATIONS -->
+  <div class="panel" data-panel="applications" data-active="false">
+    <h2 class="section">File a new application</h2>
+    <div class="form-grid three">
+      <div><label>Company</label><input id="app-company" placeholder="e.g. Chubb Insurance"></div>
+      <div><label>Role / Title</label><input id="app-role" placeholder="e.g. Underwriting Coordinator"></div>
+      <div><label>Job Type</label>
+        <select id="app-jobtype">
+          <option>Underwriting</option><option>Finance / Accounting</option><option>Data Analytics</option>
+          <option>Operations Coordinator</option><option>Logistics / Supply Chain</option><option>Procurement</option><option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid three">
+      <div><label>Date applied</label><input id="app-date" type="date"></div>
+      <div><label>Contact / Recruiter</label><input id="app-contact" placeholder="e.g. Jane, recruiting team"></div>
+      <div></div>
+    </div>
+    <div class="form-grid full">
+      <div><label>Notes</label><textarea id="app-notes" placeholder="e.g. Used underwriting summary variant"></textarea></div>
+    </div>
+    <button id="add-app-btn">File it (starts as Applied)</button>
+
+    <h2 class="section" style="margin-top:28px;">Open cases (alphabetical, grouped by status)</h2>
+    <input id="app-search" placeholder="Search by company or role..." style="margin-bottom:14px;">
+    <div id="app-groups"></div>
+  </div>
+
+  <!-- DEADLINES -->
+  <div class="panel" data-panel="deadlines" data-active="false">
+    <h2 class="section">Add a deadline</h2>
+    <div class="form-grid three">
+      <div><label>Date</label><input id="dl-date" type="date"></div>
+      <div><label>What's due</label><input id="dl-title" placeholder="e.g. Study for accounting exam"></div>
+      <div><label>Category</label>
+        <select id="dl-category">
+          <option>School</option><option>Job Follow-up</option><option>Certification</option><option>Work</option><option>Other</option>
+        </select>
+      </div>
+    </div>
+    <button id="add-dl-btn">Add deadline</button>
+    <h2 class="section" style="margin-top:28px;">All deadlines</h2>
+    <button id="email-deadlines-btn" class="secondary" style="margin-bottom:14px;">Email this to myself</button>
+    <div id="dl-list"></div>
+  </div>
+
+  <!-- INTERVIEW PREP -->
+  <div class="panel" data-panel="prep" data-active="false">
+    <h2 class="section">Add prep notes</h2>
+    <div class="form-grid three">
+      <div><label>Company</label><input id="prep-company" placeholder="e.g. Chubb Insurance"></div>
+      <div><label>Role</label><input id="prep-role" placeholder="e.g. Underwriting Coordinator"></div>
+      <div><label>Interview date</label><input id="prep-date" type="date"></div>
+    </div>
+    <div class="form-grid full">
+      <div><label>Likely questions & your answers</label><textarea id="prep-answers" style="min-height:90px" placeholder="e.g. Tell me about a time you caught a costly error — the $100K loss-prevention story at Capys Seafood..."></textarea></div>
+    </div>
+    <div class="form-grid full">
+      <div><label>Questions to ask them</label><textarea id="prep-questions" placeholder="e.g. What does success look like in this role after 90 days?"></textarea></div>
+    </div>
+    <button id="add-prep-btn">Save prep sheet</button>
+
+    <h2 class="section" style="margin-top:28px;">Saved prep sheets</h2>
+    <div id="prep-list"></div>
+  </div>
+
+  <!-- CONTACTS -->
+  <div class="panel" data-panel="contacts" data-active="false">
+    <h2 class="section">Add a contact</h2>
+    <div class="form-grid three">
+      <div><label>Name</label><input id="ct-name" placeholder="e.g. Jane Rivera"></div>
+      <div><label>Company</label><input id="ct-company" placeholder="e.g. Chubb Insurance"></div>
+      <div><label>How you met</label><input id="ct-met" placeholder="e.g. LinkedIn, career fair, alumni"></div>
+    </div>
+    <div class="form-grid three">
+      <div><label>Email / LinkedIn (optional)</label><input id="ct-contact-info" placeholder="e.g. jane@chubb.com"></div>
+      <div><label>Follow up by</label><input id="ct-followup" type="date"></div>
+      <div></div>
+    </div>
+    <div class="form-grid full">
+      <div><label>Notes</label><textarea id="ct-notes" placeholder="e.g. Said to check back after their Q3 hiring freeze lifts"></textarea></div>
+    </div>
+    <button id="add-ct-btn">Save contact</button>
+
+    <h2 class="section" style="margin-top:28px;">Your network (soonest follow-up first)</h2>
+    <div id="ct-list"></div>
+  </div>
+
+  <!-- GOALS -->
+  <div class="panel" data-panel="goals" data-active="false">
+    <h2 class="section">This week's target</h2>
+    <div class="form-grid three">
+      <div><label>Applications goal this week</label><input id="goal-target" type="number" min="0" placeholder="e.g. 5"></div>
+      <div style="display:flex;align-items:flex-end;"><button id="save-goal-btn">Set goal</button></div>
+      <div></div>
+    </div>
+    <div id="goal-progress"></div>
+
+    <h2 class="section" style="margin-top:28px;">This week's tasks</h2>
+    <div class="form-grid full">
+      <div><label>Add a task</label><input id="task-text" placeholder="e.g. Reach out to 3 alumni on LinkedIn"></div>
+    </div>
+    <button id="add-task-btn">Add task</button>
+    <button id="email-goals-btn" class="secondary" style="margin-left:8px;">Email this to myself</button>
+    <div id="task-list" style="margin-top:16px;"></div>
+
+    <h2 class="section" style="margin-top:28px;">Past weeks</h2>
+    <div id="task-history"></div>
+  </div>
+
+  <!-- DAILY LOG -->
+  <div class="panel" data-panel="log" data-active="false">
+    <h2 class="section">Log today</h2>
+    <div class="subline" style="margin:-8px 0 16px;">Note anything — studying, work, applications, errands, life. Nothing becomes a bullet unless you pick it later.</div>
+    <div class="form-grid full">
+      <div><label>Date</label><input id="log-date" type="date"></div>
+    </div>
+    <div class="form-grid full">
+      <div>
+        <label>What did you do?</label>
+        <div style="position:relative;">
+          <textarea id="log-text" style="min-height:110px;padding-right:50px;" placeholder="Type or click the mic and talk..."></textarea>
+          <button id="mic-btn" type="button" title="Click and talk" style="position:absolute;top:8px;right:8px;width:34px;height:34px;padding:0;border-radius:50%;font-size:15px;line-height:1;">&#127908;</button>
+        </div>
+        <div id="mic-status" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-soft);margin-top:6px;min-height:14px;"></div>
+      </div>
+    </div>
+    <div class="checkbox-row">
+      <input type="checkbox" id="auto-clean" checked>
+      <label for="auto-clean" style="margin:0;">Clean up grammar automatically when saving (keeps all details, just fixes phrasing)</label>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button id="save-log-btn">Save entry</button>
+    </div>
+    <div id="gen-status"></div>
+
+    <h2 class="section" style="margin-top:28px;">Past entries</h2>
+    <div class="subline" style="margin:-8px 0 16px;">Check off anything you'd like turned into resume bullets, then generate.</div>
+    <div id="log-list"></div>
+    <div style="margin-top:14px;">
+      <button id="generate-bullets-btn" disabled>Turn selected into resume bullets</button>
+    </div>
+  </div>
+
+  <!-- BULLET BANK -->
+  <div class="panel" data-panel="bullets" data-active="false">
+    <h2 class="section">Add manually</h2>
+    <div class="subline" style="margin:-8px 0 16px;">Got feedback from an interviewer, or picked up a new skill? Log it here directly — doesn't have to come from the Daily Log.</div>
+    <div class="form-grid three">
+      <div><label>Type</label>
+        <select id="bullet-type">
+          <option value="resume">Resume Bullet</option>
+          <option value="positive">Positive Feedback</option>
+          <option value="negative">Area to Improve</option>
+          <option value="qualification">New Qualification/Skill</option>
+        </select>
+      </div>
+      <div style="grid-column:span 2;"><label>Text</label><input id="bullet-manual-text" placeholder="e.g. Interviewer said my QuickBooks knowledge stood out"></div>
+    </div>
+    <button id="add-bullet-manual-btn">Save entry</button>
+
+    <h2 class="section" style="margin-top:28px;">Bullet bank</h2>
+    <div class="subline" style="margin-bottom:12px;">Everything you've saved — resume bullets, feedback, and new qualifications, newest first.</div>
+    <div class="tabs" id="bullet-filters" style="margin-bottom:16px;">
+      <div class="tab active" data-filter="all">All</div>
+      <div class="tab" data-filter="resume">Resume</div>
+      <div class="tab" data-filter="positive">Positive Feedback</div>
+      <div class="tab" data-filter="negative">Areas to Improve</div>
+      <div class="tab" data-filter="qualification">Qualifications</div>
+    </div>
+    <div id="bullet-list"></div>
+  </div>
+
+  <!-- LEDGER -->
+  <div class="panel" data-panel="ledger" data-active="false">
+    <h2 class="section">Add a transaction</h2>
+    <div class="form-grid four">
+      <div><label>Date</label><input id="lg-date" type="date"></div>
+      <div><label>Description</label><input id="lg-desc" placeholder="e.g. Part-time paycheck"></div>
+      <div><label>Category</label>
+        <select id="lg-category">
+          <option>Income</option><option>School</option><option>Job Search</option><option>Living Expenses</option><option>Transportation</option><option>Other</option>
+        </select>
+      </div>
+      <div><label>Amount ($)</label><input id="lg-amount" type="number" step="0.01" placeholder="0.00"></div>
+    </div>
+    <div class="form-grid full">
+      <div><label>Type</label>
+        <select id="lg-type"><option value="income">Income (+)</option><option value="expense">Expense (\u2212)</option></select>
+      </div>
+    </div>
+    <button id="add-lg-btn">Add entry</button>
+
+    <h2 class="section" style="margin-top:28px;">Ledger</h2>
+    <div class="stats-row" id="ledger-stats"></div>
+    <div id="ledger-list"></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="panel" data-panel="settings" data-active="false">
+    <h2 class="section" style="border:none;margin-bottom:20px;">Settings</h2>
+
+    <div class="settings-card">
+      <div class="settings-card-title">🤖 Claude AI features</div>
+      <p class="settings-card-text">Want cleanup, resume bullets, and interview prep to happen automatically? Add a key below. Skip it and those buttons will just copy your text so you can paste it into a Claude chat instead — everything else in the app works either way.</p>
+      <details class="settings-details">
+        <summary>Where do I get a key?</summary>
+        <p class="settings-card-text">Head to <b>console.anthropic.com</b>, sign up, and grab a key. New accounts get free starter credit, and this app barely uses any — pennies at most.</p>
+      </details>
+      <div class="form-grid full">
+        <div><label>API Key</label><input id="api-key-input" type="password" placeholder="sk-ant-..."></div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button id="save-key-btn">Save key</button>
+        <button id="clear-key-btn" class="danger">Clear key</button>
+      </div>
+      <div id="key-status" class="settings-status"></div>
+    </div>
+
+    <div class="settings-card">
+      <div class="settings-card-title">🔔 Notifications</div>
+      <p class="settings-card-text">Turn this on and the app will keep an eye on things for you — deadlines coming up, people you owe a follow-up, how you're tracking against your weekly goal. It checks itself while the app is open, about every 30 minutes, and won't repeat itself more than once a day.</p>
+      <button id="enable-notif-btn">Enable notifications</button>
+      <div id="notif-status" class="settings-status"></div>
+    </div>
+
+    <div class="settings-card">
+      <div class="settings-card-title">📅 Google Calendar & Gmail</div>
+      <p class="settings-card-text">Connect your own Google account and this app can show your calendar and inbox right on the dashboard, plus add deadlines straight to your calendar with reminders — no AI needed for any of it.</p>
+      <details class="settings-details">
+        <summary>One-time setup (takes a few minutes)</summary>
+        <p class="settings-card-text">Go to <b>console.cloud.google.com</b>, make a free project, turn on the Calendar and Gmail APIs, then create an OAuth Client ID for a web app. Paste that ID below. Full walkthrough available if you ask.</p>
+      </details>
+      <div class="form-grid full">
+        <div><label>Google Client ID</label><input id="google-client-id-input" placeholder="xxxxxxxxxx.apps.googleusercontent.com"></div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button id="save-google-id-btn" class="secondary">Save Client ID</button>
+        <button id="connect-google-btn">Connect Google Account</button>
+      </div>
+      <div id="google-status" class="settings-status"></div>
+      <p class="settings-card-text" style="margin-top:10px;font-style:italic;">Heads up: you'll reconnect each time you reopen the app — that's normal, it's just how this keeps your account secure without a server behind the scenes.</p>
+    </div>
+
+    <div class="settings-card">
+      <div class="settings-card-title">💾 Your data</div>
+      <p class="settings-card-text">Everything lives right here in your browser — nothing's uploaded anywhere. That also means clearing your browser data would erase it, so it's worth downloading a backup every so often.</p>
+      <button id="export-app-data-btn" class="secondary">Download a backup</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/state.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/applications.js"></script>
+<script src="js/deadlines.js"></script>
+<script src="js/daily-log.js"></script>
+<script src="js/bullet-bank.js"></script>
+<script src="js/interview-prep.js"></script>
+<script src="js/contacts.js"></script>
+<script src="js/goals.js"></script>
+<script src="js/ledger.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/google-integration.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
